@@ -18,15 +18,20 @@ public class TodoController {
     }
 
     @GetMapping
-    public List<Todo> geTodos(){
+    public List<Todo> getTodos(){
         return service.getAllTodos();
+    }
+
+    @GetMapping("/user/{userId}")
+    public List<Todo> getTodosByUser(@PathVariable long userId){
+        return service.getTodosByUser(userId);
     }
 
     @PostMapping
     public String createTodo(
         @RequestBody CreateTodoRequest request
     ){
-        service.createTodo(request.getTitle());
+        service.createTodo(request);
         return "Todo Created";
     }
 

@@ -35,3 +35,36 @@ out/
 
 ### VS Code ###
 .vscode/
+*.code-workspace
+
+### SQLite Database ###
+*.db
+*.db-shm
+*.db-wal
+database/app.db
+
+### Environment Files ###
+.env
+.env.local
+.env.*.local
+
+### macOS ###
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*~
+
+### Windows ###
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+### Logs ###
+*.log
+logs/
+
+### Temporary Files ###
+*.tmp
+*.temp
+.cache/

@@ -21,12 +21,31 @@ public class TodoRepository {
                 (rs, rowNum) -> new Todo(
                         rs.getLong("id"),
                         rs.getString("title"),
-                        rs.getBoolean("completed")));
+                        rs.getString("category"),
+                        rs.getString("priority"),
+                        rs.getBoolean("completed"),
+                        rs.getLong("user_id")));
     }
 
-    public void save(String title) {
+    public List<Todo> findByUserId(long userId) {
+        return jdbcTemplate.query(
+                "SELECT * FROM todos WHERE user_id = ?",
+                new Object[]{userId},
+                (rs, rowNum) -> new Todo(
+                        rs.getLong("id"),
+                        rs.getString("title"),
+                        rs.getString("category"),
+                        rs.getString("priority"),
+                        rs.getBoolean("completed"),
+                        rs.getLong("user_id")));
+    }
+
+    public void save(String title, String category, String priority, Long userId) {
         jdbcTemplate.update(
-                "INSERT INTO todos(title) VALUES(?)",
-                title);
+                "INSERT INTO todos(title, category, priority, user_id) VALUES(?, ?, ?, ?)",
+                title,
+                category,
+                priority,
+                userId);
     }
 }
